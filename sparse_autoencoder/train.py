@@ -837,7 +837,7 @@ class Config:
 
     n_dirs: int = 32768
     bs: int = 131072
-    d_model: int = 768
+    d_model: int = 1536
     k: int = 32
     auxk: int = 256
 
