@@ -927,7 +927,7 @@ def main():
 
     mse_scale = (
         1 / ((stats_acts_sample.float().mean(dim=0) - stats_acts_sample.float()) ** 2).mean()
-    )
+    ).to(device=ae.pre_bias.device)
     comms.all_broadcast(mse_scale)
     mse_scale = mse_scale.item()
 
