@@ -89,7 +89,7 @@ class ShardingComms:
 
             @staticmethod
             def backward(ctx, grad_output): # type: ignore
-                grad_output = grad_output[0].clone()
+                grad_output = grad_output.clone()
                 assert self.sh_comm is not None
                 self.sh_comm.all_reduce(grad_output, async_op=True)
                 return grad_output
